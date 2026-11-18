@@ -159,7 +159,7 @@ def main() -> None:
     pd.DataFrame(all_rows).to_csv(config.RESULTS_DIR / "per_question.csv", index=False)
     stats.update(global_search_latency(config.DEFAULT_STRATEGY, config.DEFAULT_MODEL, questions))
     stats["n_questions"] = len(questions)
-    (config.RESULTS_DIR / "corpus_stats.json").write_text(json.dumps(stats, indent=2))
+    (config.RESULTS_DIR / "corpus_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     plot(summary)
     print(summary.to_string(index=False))
 

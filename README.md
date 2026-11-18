@@ -113,6 +113,9 @@ streamlit run app.py
 
 Run the tests (offline, about 1 s): `python -m pytest -q`
 
+**Reproduce the whole benchmark in one go:** double-click `run_all.bat` on Windows, or run `./run_all.sh` on macOS/Linux.
+It installs the requirements, downloads the data, builds all 6 indexes, runs the benchmark and writes the measured numbers into this README (log: `logs/run_all.log`).
+
 ## Using the app
 
 - **Sidebar:** choose the index (chunking · embedding), the company and fiscal year to search (or *All filings*), k, and the LLM provider.

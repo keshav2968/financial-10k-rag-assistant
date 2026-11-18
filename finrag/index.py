@@ -49,13 +49,13 @@ class VectorIndex:
         folder.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self.index, str(folder / "index.faiss"))
         self.chunks.to_parquet(folder / "chunks.parquet", index=False)
-        (folder / "meta.json").write_text(json.dumps(self.meta, indent=2))
+        (folder / "meta.json").write_text(json.dumps(self.meta, indent=2), encoding="utf-8")
 
     @classmethod
     def load(cls, folder: Path) -> "VectorIndex":
         index = faiss.read_index(str(folder / "index.faiss"))
         chunks = pd.read_parquet(folder / "chunks.parquet")
-        meta = json.loads((folder / "meta.json").read_text())
+        meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
         return cls(index, chunks, meta)
 
     # -------------------------------------------------------------------- search

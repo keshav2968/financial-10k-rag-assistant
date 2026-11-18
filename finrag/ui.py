@@ -76,7 +76,7 @@ def get_results() -> tuple[pd.DataFrame | None, dict | None, pd.DataFrame | None
     perq = config.RESULTS_DIR / "per_question.csv"
     return (
         pd.read_csv(bench) if bench.exists() else None,
-        json.loads(stats.read_text()) if stats.exists() else None,
+        json.loads(stats.read_text(encoding="utf-8")) if stats.exists() else None,
         pd.read_csv(perq) if perq.exists() else None,
     )
 

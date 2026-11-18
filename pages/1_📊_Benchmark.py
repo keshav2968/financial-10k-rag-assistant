@@ -37,14 +37,14 @@ fig = px.bar(bench, x="strategy", y=col, color="model", barmode="group", text=co
              labels={col: "Recall@5", "strategy": "chunking strategy"})
 fig.update_traces(texttemplate="%{text:.2f}", textposition="outside")
 fig.update_layout(height=380, margin=dict(t=20, b=10), plot_bgcolor="white", legend_title_text="embedding")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.subheader("All configurations")
 show = bench.rename(columns={
     "n_chunks": "chunks", "recall@5_filing": "Recall@5 (filing)", "mrr@5_filing": "MRR@5 (filing)",
     "recall@5_all": "Recall@5 (all)", "mrr@5_all": "MRR@5 (all)", "faiss_search_ms_p50": "FAISS ms p50",
     "retrieval_ms_p50": "retrieval ms p50", "retrieval_ms_p95": "retrieval ms p95", "retrieval_ms_max": "max ms"})
-st.dataframe(show, hide_index=True, use_container_width=True)
+st.dataframe(show, hide_index=True, width="stretch")
 st.caption("Retrieval latency = embed the query on CPU + FAISS search. "
            f"FAISS brute-force over every vector of all filings: p50 {stats.get('all_filings_search_ms_p50', '-')} ms.")
 
@@ -55,7 +55,7 @@ if perq is not None:
     st.dataframe(by_type, hide_index=True)
     with st.expander("Per-question results"):
         st.dataframe(sub[["financebench_id", "doc_name", "question_type", "recall_filing", "rr_filing",
-                          "gold_pages", "retrieved_pages"]], hide_index=True, use_container_width=True)
+                          "gold_pages", "retrieved_pages"]], hide_index=True, width="stretch")
 
 st.subheader("Method")
 st.markdown("""

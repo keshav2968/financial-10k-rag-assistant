@@ -77,7 +77,7 @@ with st.sidebar:
         key = st.text_input("GROQ_API_KEY", type="password")
         if key:
             os.environ["GROQ_API_KEY"] = key
-    if st.button("Clear chat", use_container_width=True):
+    if st.button("Clear chat", width="stretch"):
         st.session_state.messages = []
 
 # ------------------------------------------------------------------ pipeline

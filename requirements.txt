@@ -16,7 +16,7 @@ langchain-groq>=0.2     # free-tier hosted LLM
 langchain-openai>=0.2   # optional (paid)
 
 # app + reporting
-streamlit>=1.38
+streamlit>=1.48
 plotly>=5.20
 matplotlib>=3.8
 python-dotenv>=1.0
