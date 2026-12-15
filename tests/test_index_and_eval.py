@@ -60,3 +60,25 @@ def test_rag_pipeline_with_fake_llm(pages, fake_embedder):
     assert len(r.hits) == 2 and r.total_ms >= 0
     ctx = format_context(r.hits)
     assert ctx.startswith("[1] ACME 10-K FY2022, page")
+
+
+def test_compact_export_matches_full_index(tmp_path, pages, fake_embedder):
+    idx = build(pages, fake_embedder)
+    idx.export_compact(tmp_path / "compact")
+    assert not (tmp_path / "compact" / "index.faiss").exists()
+    small = VectorIndex.load(tmp_path / "compact")
+    assert "embed_text" not in small.chunks.columns
+    q = fake_embedder.embed_query("capital expenditure purchases of property")
+    assert [h.row["text"] for h in idx.search(q, 3)] == [h.row["text"] for h in small.search(q, 3)]
+
+
+def test_index_path_falls_back_to_deploy_copy(tmp_path, monkeypatch):
+    from finrag import config
+
+    monkeypatch.setattr(config, "INDEX_DIR", tmp_path / "data" / "indexes")
+    monkeypatch.setattr(config, "DEPLOY_DIR", tmp_path / "deploy")
+    assert config.index_path("recursive", "bge-small") == tmp_path / "data/indexes/recursive__bge-small"
+    (tmp_path / "deploy/indexes/recursive__bge-small").mkdir(parents=True)
+    assert config.index_path("recursive", "bge-small") == tmp_path / "deploy/indexes/recursive__bge-small"
+    (tmp_path / "data/indexes/recursive__bge-small").mkdir(parents=True)
+    assert config.index_path("recursive", "bge-small") == tmp_path / "data/indexes/recursive__bge-small"

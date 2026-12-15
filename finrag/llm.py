@@ -20,15 +20,25 @@ PROVIDERS = {
 }
 
 
+def ollama_running(timeout: float = 0.5) -> bool:
+    import requests
+
+    try:
+        return requests.get(os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"), timeout=timeout).ok
+    except requests.RequestException:
+        return False
+
+
 def default_provider() -> str:
-    """Pick from LLM_PROVIDER, else infer from which API key is set, else Ollama."""
+    """LLM_PROVIDER if set; else whichever API key is set; else Ollama if it is
+    running locally; else retrieval-only (e.g. on a hosted demo with no keys)."""
     if os.getenv("LLM_PROVIDER"):
         return os.environ["LLM_PROVIDER"].lower()
     if os.getenv("GROQ_API_KEY"):
         return "groq"
     if os.getenv("OPENAI_API_KEY"):
         return "openai"
-    return "ollama"
+    return "ollama" if ollama_running() else "none"
 
 
 def get_chat_model(provider: str, model: str | None = None, temperature: float = 0.0) -> BaseChatModel | None:

@@ -17,6 +17,9 @@ DOC_INFO_PATH = DATA_DIR / "financebench_document_information.jsonl"
 CORPUS_PATH = DATA_DIR / "corpus" / "pages.parquet"
 INDEX_DIR = DATA_DIR / "indexes"
 RESULTS_DIR = ROOT / "results"
+# Small, committed copy of the best index + questions, used by the hosted demo
+# when data/ (git-ignored) has not been built. Created by scripts/export_deploy_index.py
+DEPLOY_DIR = ROOT / "deploy"
 
 FINANCEBENCH_RAW = "https://raw.githubusercontent.com/patronus-ai/financebench/main"
 
@@ -69,14 +72,26 @@ STRATEGY_DESCRIPTIONS = {
     "page_aware": "Recursive split inside each page + contextual header (company, FY, page)",
 }
 
-# Best configuration from results/benchmark.csv -> used by the app by default
-DEFAULT_STRATEGY = "page_aware"
+# Best filing-scoped Recall@5 in results/benchmark.csv (0.527) -> app default.
+# (page_aware + bge-small wins the harder all-filings scope: 0.366 vs 0.344.)
+DEFAULT_STRATEGY = "recursive"
 DEFAULT_MODEL = "bge-small"
 TOP_K = 5
 
 
 def index_path(strategy: str, model_key: str) -> Path:
-    return INDEX_DIR / f"{strategy}__{model_key}"
+    """Locally built index if present, else the committed deploy copy."""
+    name = f"{strategy}__{model_key}"
+    local = INDEX_DIR / name
+    if local.exists() or not (DEPLOY_DIR / "indexes" / name).exists():
+        return local
+    return DEPLOY_DIR / "indexes" / name
+
+
+def questions_path() -> Path:
+    if QUESTIONS_PATH.exists() or not (DEPLOY_DIR / QUESTIONS_PATH.name).exists():
+        return QUESTIONS_PATH
+    return DEPLOY_DIR / QUESTIONS_PATH.name
 
 
 def local_model_dir(model_key: str) -> str | None:

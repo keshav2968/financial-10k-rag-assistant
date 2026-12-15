@@ -1,0 +1,11 @@
+{
+  "filings": 64,
+  "companies": 31,
+  "fiscal_years": "2015-2023",
+  "pages": 10757,
+  "characters": 36037786,
+  "tokens_cl100k": 7857105,
+  "all_filings_search_ms_p50": 5.89,
+  "all_filings_search_ms_p95": 7.99,
+  "n_questions": 112
+}

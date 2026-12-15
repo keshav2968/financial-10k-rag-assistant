@@ -1,0 +1,11 @@
+{
+  "strategy": "recursive",
+  "model_key": "bge-small",
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "dim": 384,
+  "n_chunks": 45688,
+  "n_filings": 64,
+  "chunk_size": 1000,
+  "chunk_overlap": 150,
+  "embed_seconds": 4037.5
+}

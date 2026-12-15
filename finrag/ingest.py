@@ -35,7 +35,7 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def load_questions(only_10k: bool = True) -> list[dict]:
-    qs = read_jsonl(config.QUESTIONS_PATH)
+    qs = read_jsonl(config.questions_path())
     if only_10k:
         qs = [q for q in qs if q["doc_name"].endswith("_10K")]
     return qs

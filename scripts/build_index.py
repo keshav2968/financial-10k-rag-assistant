@@ -28,7 +28,7 @@ def ensure_corpus():
 
 
 def build(strategy: str, model_key: str, force: bool = False) -> None:
-    out = config.index_path(strategy, model_key)
+    out = config.INDEX_DIR / f"{strategy}__{model_key}"  # always build locally
     if (out / "index.faiss").exists() and not force:
         print(f"skip {out.name} (exists, use --force to rebuild)")
         return

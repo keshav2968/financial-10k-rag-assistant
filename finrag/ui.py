@@ -44,7 +44,7 @@ def available_indexes() -> list[tuple[str, str]]:
     out = []
     for m in config.EMBEDDING_MODELS:
         for s in config.CHUNKING_STRATEGIES:
-            if (config.index_path(s, m) / "index.faiss").exists():
+            if (config.index_path(s, m) / "meta.json").exists():
                 out.append((s, m))
     return out
 

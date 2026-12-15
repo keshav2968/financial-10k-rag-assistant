@@ -45,6 +45,15 @@ class VectorIndex:
         index.add(np.ascontiguousarray(vectors, dtype="float32"))
         return cls(index, chunks, meta)
 
+    def export_compact(self, folder: Path) -> None:
+        """Half the size on disk: float16 vectors + chunk table without embed_text."""
+        folder.mkdir(parents=True, exist_ok=True)
+        vectors = self.index.reconstruct_n(0, self.index.ntotal).astype("float16")
+        np.save(folder / "vectors.f16.npy", vectors)
+        self.chunks.drop(columns=["embed_text"], errors="ignore").to_parquet(
+            folder / "chunks.parquet", index=False, compression="zstd")
+        (folder / "meta.json").write_text(json.dumps(self.meta, indent=2), encoding="utf-8")
+
     def save(self, folder: Path) -> None:
         folder.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self.index, str(folder / "index.faiss"))
@@ -53,7 +62,12 @@ class VectorIndex:
 
     @classmethod
     def load(cls, folder: Path) -> "VectorIndex":
-        index = faiss.read_index(str(folder / "index.faiss"))
+        if (folder / "index.faiss").exists():
+            index = faiss.read_index(str(folder / "index.faiss"))
+        else:  # compact deploy copy: float16 vectors, index rebuilt in ~0.1 s
+            vectors = np.load(folder / "vectors.f16.npy").astype("float32")
+            index = faiss.IndexFlatIP(vectors.shape[1])
+            index.add(vectors)
         chunks = pd.read_parquet(folder / "chunks.parquet")
         meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
         return cls(index, chunks, meta)

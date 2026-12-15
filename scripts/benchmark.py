@@ -146,7 +146,7 @@ def main() -> None:
     summaries, all_rows = [], []
     for model_key in ("minilm", "bge-small"):
         for strategy in config.CHUNKING_STRATEGIES:
-            if not (config.index_path(strategy, model_key) / "index.faiss").exists():
+            if not (config.INDEX_DIR / f"{strategy}__{model_key}" / "index.faiss").exists():
                 print(f"missing index {strategy}__{model_key}; run build_index --all")
                 continue
             s, rows = evaluate(strategy, model_key, questions)

@@ -58,7 +58,7 @@ def build_block() -> str:
         f"after benchmarking 3 chunking strategies x 2 embedding models.",
         f"- **Latency:** sub-second retrieval: p50 **{best.retrieval_ms_p50:.0f} ms**, "
         f"p95 **{best.retrieval_ms_p95:.0f} ms** (query embedding on CPU + FAISS search). "
-        f"Exact FAISS search over all {best.n_chunks:,} vectors takes "
+        f"Exact FAISS search over every vector of all {stats['filings']} filings (~{best.n_chunks / 1000:.0f}K) takes "
         f"{stats.get('all_filings_search_ms_p50', 'n/a')} ms (p50).",
         "",
         *grid,
