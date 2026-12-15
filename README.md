@@ -1,5 +1,9 @@
 # 📈 Financial 10-K RAG Assistant
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://financial-10k-rag.streamlit.app)
+
+**Live demo: https://financial-10k-rag.streamlit.app**
+
 Ask questions about SEC annual reports and get answers that cite the exact page they came from.
 A retrieval-augmented generation (RAG) pipeline over **64 SEC 10-K filings**, using **FAISS**, **free local embeddings**, **LangChain** and a **Streamlit** UI.
 It includes a reproducible benchmark of **3 chunking strategies × 2 embedding models** on the public **FinanceBench** dataset.
@@ -188,7 +192,7 @@ financial-10k-rag-assistant/
 ```
 
 ## Deployment
-The live demo runs on **Streamlit Community Cloud** (free) straight from this repo: main file `app.py`, Python 3.12.
+The [live demo](https://financial-10k-rag.streamlit.app) runs on **Streamlit Community Cloud** (free) straight from this repo: main file `app.py`, Python 3.12.
 - It serves the compact `deploy/` index: float16 vectors with the flat FAISS index rebuilt at startup. Its top-5 pages match the float32 index for 99.8% of test queries.
 - With no LLM key configured, the demo runs in **retrieval-only mode** and shows the cited passages. To get generated answers, add `GROQ_API_KEY = "..."` (free at console.groq.com) under the app's *Settings → Secrets*. Visitors can also paste their own key in the sidebar.
 
